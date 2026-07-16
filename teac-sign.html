@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System - Login</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Panel with Info -->
+        <div class="left-panel">
+            <div class="logo-circle">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User Icon">
+            </div>
+            <h2>Teacher Registration System</h2>
+            
+            <div class="register-section">
+                <p>Register your Account</p>
+                <button class="btn btn-outline">Sign up</button>
+            </div>
+        </div>
+
+        <!-- Right Panel with Form -->
+        <div class="right-panel">
+            <div class="form-container">
+                <h1>Sign-up Account</h1>
+                <p class="subtitle">Sign in to continue your progress</p>
+
+                <form>
+                    <div class="input-group">
+                        <label for="teacher-id">Teacher ID</label>
+                        <input type="text" id="teacher-id" name="teacher-id">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Generate Password</label>
+                        <input type="password" id="password" name="password">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Confirm Password</label>
+                        <input type="password" id="password" name="password">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-password">
+                        <label for="show-password">Show password</label>
+                    </div>
+                    <button type="submit" class="btn btn-solid">Sign up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+ <script>
+        // Handle Teacher Sign-up Logic
+        document.querySelector('.btn-solid').addEventListener('click', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('teacher-id').value;
+            const pass = document.getElementById('password').value;
+
+            if(id && pass) {
+                localStorage.setItem('teacherUser', JSON.stringify({id: id, pass: pass}));
+                alert('Sign-up Successful! Please Login.');
+                window.location.href = 'teacherlogin.html';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+    </script>
+</html>

@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap');
+
+/* Root Variables */
+:root {
+    --primary-color: #6C63FF;
+    --secondary-color: #2A2A2A;
+    --white: #ffffff;
+    --bg-gradient: linear-gradient(-45deg, #0E131F, #38405F, #59546C, #8B939C, #FF0035);
+}
+
+/* Body Styling */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Naya Layout Wrapper */
+.quiz-layout {
+    display: flex;
+    width: 100%;
+    max-width: 950px; /* Layout bada kiya taaki dono side sahi se baithein */
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Quiz Container (Left Side) */
+.quiz-container {
+    background: var(--white);
+    flex: 2.5; /* Jyada space question container lega */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Sidebar (Right Side) */
+.quiz-sidebar {
+    background: var(--white);
+    flex: 1; /* Sidebar thodi kam space lega */
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.quiz-sidebar h3 {
+    margin-top: 0;
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Question Grid Inside Sidebar */
+.question-numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Sidebar Palette Buttons */
+.num-btn {
+    width: 40px; /* Thoda size adjust kiya */
+    height: 40px;
+    border-radius: 50%; /* Gol buttons */
+    border: 2px solid transparent;
+    margin: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.num-btn.not-visited {
+    background-color: #e0e0e0; /* Gray */
+    color: #333;
+}
+
+.num-btn.visited {
+    background-color: #ef5350; /* Red */
+    color: white;
+}
+
+.num-btn.answered {
+    background-color: #66bb6a; /* Green */
+    color: white;
+}
+
+.num-btn.marked-for-review {
+    background-color: #ab47bc; /* Purple */
+    color: white;
+}
+
+.num-btn.active {
+    border-color: #42a5f5; /* Blue border for current question */
+    transform: scale(1.15);
+    box-shadow: 0 0 10px rgba(66, 165, 245, 0.7);
+}
+
+/* Action Buttons (Next and Mark for Review) */
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Quiz Header */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.quiz-header h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* Question Box */
+.question-box {
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Options List */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option-btn {
+    background: #f4f4f4;
+    border: 2px solid transparent;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+}
+
+.option-btn:hover {
+    background: #e0e7ff;
+    border-color: var(--primary-color);
+}
+
+.option-btn.selected {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Quiz Footer */
+.quiz-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.action-buttons button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#mark-review-btn {
+    background-color: #ab47bc; /* Purple */
+}
+
+#mark-review-btn:hover {
+    background-color: #9c27b0;
+}
+
+#next-btn {
+    background-color: var(--primary-color);
+}
+
+/* Responsive Setting for Mobile Screens */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    .quiz-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    .quiz-container, .quiz-sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

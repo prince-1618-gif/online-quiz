@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Time</title>
+    <link rel="stylesheet" href="quiz.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Main 2-Part Wrapper Layout -->
+    <div class="quiz-layout">
+        
+        <!-- LEFT SIDE: Question Container -->
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2 id="subject-title">Subject Name</h2>
+                <div class="timer"><i class="fas fa-clock"></i> <span id="time">00:00</span></div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="question-box">
+                <p class="question-text" id="question-text">Loading Question...</p>
+                <div class="options-list" id="options-list">
+                    <!-- Options will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Footer with Navigation -->
+            <div class="quiz-footer">
+                <span>Question <span id="current-q">1</span> of <span id="total-q">10</span></span>
+                <button class="next-btn" id="next-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Question Numbers Palette Sidebar -->
+        <div class="quiz-sidebar">
+            <h3>Question Palette</h3>
+            <div class="question-numbers-grid" id="questions-numeric-grid">
+                <!-- Buttons dynamically loaded via quiz.js -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
