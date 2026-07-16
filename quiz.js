@@ -159,6 +159,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Function to update the counts in the palette legend
+    function updatePaletteCounts() {
+        let answeredCount = 0;
+        let notAnsweredCount = 0;
+        let markedCount = 0;
+        let notVisitedCount = 0;
+
+        questions.forEach(q => {
+            if (q.isAnswered) answeredCount++;
+            if (q.isVisited && !q.isAnswered) notAnsweredCount++;
+            if (q.isMarkedForReview) markedCount++;
+            if (!q.isVisited) notVisitedCount++;
+        });
+
+        document.getElementById('answered-count').textContent = answeredCount;
+        document.getElementById('not-answered-count').textContent = notAnsweredCount;
+        document.getElementById('marked-count').textContent = markedCount;
+        document.getElementById('not-visited-count').textContent = questions.length - (answeredCount + notAnsweredCount);
+    }
+
     // Function to handle option selection
     function selectOption(selectedButton, index) {
         questions[currentQuestionIndex].userAnswer = index;

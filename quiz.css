@@ -67,6 +67,38 @@ body {
     padding-bottom: 10px;
 }
 
+/* Palette Legend Styles */
+.palette-legend {
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 0.8rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.color-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    margin-right: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.color-box.answered { background-color: #66bb6a; }
+.color-box.visited { background-color: #ef5350; }
+.color-box.marked-for-review { background-color: #ab47bc; }
+.color-box.not-visited { background-color: #e0e0e0; }
+
+.sidebar-footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
 /* Question Grid Inside Sidebar */
 .question-numbers-grid {
     display: grid;
@@ -114,14 +146,6 @@ body {
     border-color: #42a5f5; /* Blue border for current question */
     transform: scale(1.15);
     box-shadow: 0 0 10px rgba(66, 165, 245, 0.7);
-}
-
-/* Action Buttons (Next and Mark for Review) */
-.action-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 15px;
-    margin-top: 20px;
 }
 
 /* Quiz Header */
@@ -189,27 +213,31 @@ body {
     align-items: center;
 }
 
-.action-buttons button {
+.quiz-footer span {
+    color: #555;
+}
+
+.action-btn {
     background: var(--primary-color);
     color: white;
     border: none;
     padding: 10px 20px;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 1rem;
     cursor: pointer;
     font-weight: 500;
+    transition: background-color 0.3s ease;
 }
 
 #mark-review-btn {
     background-color: #ab47bc; /* Purple */
 }
 
-#mark-review-btn:hover {
-    background-color: #9c27b0;
+.action-btn:hover {
+    opacity: 0.9;
 }
-
-#next-btn {
-    background-color: var(--primary-color);
+.submit-btn {
+    width: 100%;
 }
 
 /* Responsive Setting for Mobile Screens */

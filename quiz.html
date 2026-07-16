@@ -29,16 +29,30 @@
 
             <!-- Footer with Navigation -->
             <div class="quiz-footer">
+                <button class="action-btn" id="mark-review-btn">Mark for Review</button>
                 <span>Question <span id="current-q">1</span> of <span id="total-q">10</span></span>
-                <button class="next-btn" id="next-btn">Next</button>
+                <button class="action-btn next-btn" id="next-btn">Next</button>
             </div>
         </div>
 
         <!-- RIGHT SIDE: Question Numbers Palette Sidebar -->
         <div class="quiz-sidebar">
             <h3>Question Palette</h3>
+
+            <!-- Legend for Palette Colors -->
+            <div class="palette-legend">
+                <div class="legend-item"><span class="color-box answered"></span>Answered (<span id="answered-count">0</span>)</div>
+                <div class="legend-item"><span class="color-box visited"></span>Not Answered (<span id="not-answered-count">0</span>)</div>
+                <div class="legend-item"><span class="color-box marked-for-review"></span>Marked (<span id="marked-count">0</span>)</div>
+                <div class="legend-item"><span class="color-box not-visited"></span>Not Visited (<span id="not-visited-count">0</span>)</div>
+            </div>
+
             <div class="question-numbers-grid" id="questions-numeric-grid">
                 <!-- Buttons dynamically loaded via quiz.js -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="action-btn submit-btn" onclick="alert('Submit functionality to be implemented.')">Submit Quiz</button>
             </div>
         </div>
 
