@@ -20,7 +20,7 @@ body{
     background: linear-gradient(-45deg, #0E131F, #38405F, #59546C, #8B939C, #FF0035);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
-    display: flex;
+    /* display: flex; */
     justify-content: flex-start;
     align-items: center;
     padding-left: 100px;
