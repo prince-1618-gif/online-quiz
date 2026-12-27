@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="login.css">
-    <title>Teacher login</title>
+    <title>Teacher Login</title>
 </head>
 <body>
     <!-- Animated Background Shapes -->
@@ -26,42 +26,50 @@
         <h1>Teacher Login</h1>
         <!-- Login Form Card -->
         <div class="card">
-            <form>
-                 <label for="UserName">Username:</label>
+            <form id="teacherLoginForm">
+                <label for="username">Username:</label>
                 <input type="text" id="username" placeholder="Enter Username" required>
                 <label for="teacherId">Teacher Id:</label>
                 <input type="text" id="teacherId" placeholder="Enter ID" required>
                 <label for="password">Password:</label>
                 <input type="password" id="password" placeholder="Password" required>
                 <a href="forgot-password.html?role=teacher" class="forgot-password-link">Forgot Password?</a>
+                <div>
+                    <button type="submit" id="loginBtn">Login</button>
+                </div>
             </form>
-            <button type="submit" id="loginBtn">Login</button>
             <p class="new">Create New account</p>
-            <button type="submit" id="btn-solid">Sign-up</button>
+            <button type="button" id="btn-solid">Sign-up</button>
         </div>
     </div>
-</body>
- <script>
+    <script>
         // Handle Sign-up button click for teachers
-        document.querySelector('#btn-solid').addEventListener('click', function(e) {
-            e.preventDefault();
+        document.querySelector('#btn-solid').addEventListener('click', function() {
             window.location.href = 'teac-sign.html';
         });
 
-        // Handle Login button click
-        document.querySelector('#loginBtn').addEventListener('click', function(e) {
+        // Handle Login form submit
+        document.getElementById('teacherLoginForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const teacherId = document.getElementById('teacherId').value;
+            const username = document.getElementById('username').value.trim();
+            const teacherId = document.getElementById('teacherId').value.trim();
             const password = document.getElementById('password').value;
-            const storedUser = JSON.parse(localStorage.getItem('teacherUser'));
 
-            if(storedUser && teacherId === storedUser.id && password === storedUser.pass) {
-                localStorage.setItem('currentUser', teacherId);
+            const teacherUsers = JSON.parse(localStorage.getItem('teacherUsers')) || {};
+            const legacyUser = JSON.parse(localStorage.getItem('teacherUser'));
+            const matchedUser = teacherUsers[teacherId] || (legacyUser && legacyUser.id === teacherId ? legacyUser : null);
+
+            const nameMatches = !matchedUser?.name || matchedUser.name.toLowerCase() === username.toLowerCase();
+
+            if (matchedUser && password === matchedUser.pass && nameMatches) {
+                localStorage.setItem('currentUser', matchedUser.name || username || teacherId);
+                localStorage.setItem('currentUserId', teacherId);
                 localStorage.setItem('userRole', 'teacher');
                 window.location.href = 'inside.html';
             } else {
-                alert('Invalid Teacher ID or Password. Please Sign-up first.');
+                alert('Invalid Username, Teacher ID, or Password. Please Sign-up first.');
             }
         });
     </script>
+</body>
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,242 +8,232 @@
     <link rel="stylesheet" href="inside.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+
 <body>
 
-<!-- Animated Background Shapes -->
-<ul class="background-shapes">
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-</ul>
+    <!-- Animated Background Shapes -->
+    <ul class="background-shapes">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
 
-<!-- Main Application Container -->
-<div class="app-container">
-    <!-- Header with User Info -->
-    <header class="header">
-        <div class="user-info" id="user-profile" style="cursor: pointer;" title="Click to Logout">
-            <div class="avatar"></div>
-            <span>Uknown User</span>
-        </div>
-        <div class="points-badge">
-            <i class="fas fa-gem"></i> 0
-        </div>
-    </header>
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <!-- Header with User Info -->
+        <header class="header">
+            <div class="user-info" id="user-profile" style="cursor: pointer;" title="View Profile">
+                <div class="avatar"></div>
+                <span>Guest User</span>
+            </div>
+            <div class="points-badge">
+                <i class="fas fa-gem"></i> 0
+            </div>
+        </header>
 
-    <!-- Promotional Banner -->
-    <div class="banner">
-        <div class="banner-content">
-            <h2>Test Your Knowledge with Quizzes</h2>
-            <button class="play-btn">Play Now</button>
-            <button class="create-quiz-btn" style="display: none;">Create Quiz</button>
+        <!-- Promotional Banner -->
+        <div class="banner">
+            <div class="banner-content">
+                <h2>Test Your Knowledge with Quizzes</h2>
+                <button class="play-btn">Play Now</button>
+                <button class="create-quiz-btn" style="display: none;">Create Quiz</button>
+            </div>
+            <div class="banner-image">
+                <i class="fas fa-trophy"></i>
+            </div>
         </div>
-        <div class="banner-image">
-            <i class="fas fa-trophy"></i>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <div class="input-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+            <button class="filter-btn" id="menu-toggle"><i class="fas fa-bars"></i></button>
         </div>
+
+        <!-- Categories Grid -->
+        <section class="section">
+            <h3>Categories</h3>
+            <div class="category-grid">
+                <a href="quiz.html?subject=prog-meth" class="cat-item"><i
+                        class="fas fa-laptop-code color-1"></i><span>Prog. Meth.</span></a>
+                <a href="quiz.html?subject=oops" class="cat-item"><i
+                        class="fas fa-cube color-2"></i><span>OOPS</span></a>
+                <a href="quiz.html?subject=dsa" class="cat-item"><i class="fas fa-code color-3"></i><span>DSA</span></a>
+                <a href="quiz.html?subject=java" class="cat-item"><i
+                        class="fab fa-java color-4"></i><span>JAVA</span></a>
+                <a href="quiz.html?subject=dbms" class="cat-item"><i
+                        class="fas fa-database color-5"></i><span>DBMS</span></a>
+                <a href="quiz.html?subject=data-mining" class="cat-item"><i
+                        class="fas fa-microchip color-1"></i><span>Data Mining</span></a>
+                <a href="quiz.html?subject=analytics" class="cat-item"><i
+                        class="fas fa-chart-line color-2"></i><span>Analytics</span></a>
+                <a href="quiz.html?subject=python" class="cat-item"><i
+                        class="fab fa-python color-3"></i><span>Python</span></a>
+                <a href="quiz.html?subject=web-dev" class="cat-item"><i class="fas fa-globe color-4"></i><span>Web
+                        Dev</span></a>
+            </div>
+        </section>
+
+        <!-- Recent Activity List -->
+        <section class="section">
+            <h3>Recent Activity</h3>
+            <div class="activity-list">
+                <p style="color: var(--text-light); text-align: center; width: 100%;">Loading recent activity...</p>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <i class="fas fa-home active" title="Home"></i>
+            <i class="fas fa-heart" id="fav-btn" title="Favorites"></i>
+            <i class="fas fa-user" title="Profile"></i>
+        </nav>
     </div>
 
-    <!-- Search Bar -->
-    <div class="search-bar">
-        <div class="input-wrapper">
-            <i class="fas fa-search"></i>
-            <input type="text" placeholder="Search">
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="user-info">
+                <div class="avatar"></div>
+                <span id="sidebar-user-name">User</span>
+            </div>
+            <button id="close-sidebar"><i class="fas fa-times"></i></button>
         </div>
-        <button class="filter-btn" id="menu-toggle"><i class="fas fa-bars"></i></button>
-    </div>
-
-    <!-- Categories Grid -->
-    <section class="section">
-        <h3>Categories</h3>
-        <div class="category-grid">
-            <a href="quiz.html?subject=prog-meth" class="cat-item"><i class="fas fa-laptop-code color-1"></i><span>Prog. Meth.</span></a>
-            <a href="quiz.html?subject=oops" class="cat-item"><i class="fas fa-cube color-2"></i><span>OOPS</span></a>
-            <a href="quiz.html?subject=dsa" class="cat-item"><i class="fas fa-code color-3"></i><span>DSA</span></a>
-            <a href="quiz.html?subject=java" class="cat-item"><i class="fab fa-java color-4"></i><span>JAVA</span></a>
-            <a href="quiz.html?subject=dbms" class="cat-item"><i class="fas fa-database color-5"></i><span>DBMS</span></a>
-            <a href="quiz.html?subject=data-mining" class="cat-item"><i class="fas fa-microchip color-1"></i><span>Data Mining</span></a>
-            <a href="quiz.html?subject=analytics" class="cat-item"><i class="fas fa-chart-line color-2"></i><span>Analytics</span></a>
-            <a href="quiz.html?subject=python" class="cat-item"><i class="fab fa-python color-3"></i><span>Python</span></a>
-            <a href="quiz.html?subject=web-dev" class="cat-item"><i class="fas fa-globe color-4"></i><span>Web Dev</span></a>
-        </div>
-    </section>
-
-    <!-- Recent Activity List -->
-    <section class="section">
-        <h3>Recent Activity</h3>
-        <div class="activity-list">
-            <div class="activity-card">
-                <div class="subject-icon"><i class="fas fa-terminal"></i></div>
-                <div class="subject-info">
-                    <h4>Programming Methodology</h4>
-                    <p>30 Questions</p>
+        <div class="sidebar-content">
+            <h3>Subjects</h3>
+            <ul class="sidebar-list">
+                <li><a href="quiz.html?subject=prog-meth"><i class="fas fa-laptop-code"></i> Prog. Meth.</a></li>
+                <li><a href="quiz.html?subject=oops"><i class="fas fa-cube"></i> OOPS</a></li>
+                <li><a href="quiz.html?subject=dsa"><i class="fas fa-code"></i> DSA</a></li>
+                <li><a href="quiz.html?subject=java"><i class="fab fa-java"></i> JAVA</a></li>
+                <li><a href="quiz.html?subject=dbms"><i class="fas fa-database"></i> DBMS</a></li>
+                <li><a href="quiz.html?subject=data-mining"><i class="fas fa-microchip"></i> Data Mining</a></li>
+                <li><a href="quiz.html?subject=analytics"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="quiz.html?subject=python"><i class="fab fa-python"></i> Python</a></li>
+                <li><a href="quiz.html?subject=web-dev"><i class="fas fa-globe"></i> Web Dev</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="dark-mode-toggle">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="dark-mode-switch">
+                        <span class="slider round"></span>
+                    </label>
                 </div>
-                <div class="progress-circle p-75"><span>25:30</span></div>
+                <button id="sidebar-logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
+        </div>
+    </div>
 
-            <div class="activity-card">
-                <div class="subject-icon"><i class="fas fa-microchip"></i></div>
-                <div class="subject-info">
-                    <h4>Data Mining</h4>
-                    <p>20 Questions</p>
+    <!-- Subject Selection Modal -->
+    <div id="subject-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select a Subject</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-grid">
+                <div data-subject="prog-meth" class="modal-item"><i class="fas fa-laptop-code color-1"></i><span>Prog.
+                        Meth.</span></div>
+                <div data-subject="oops" class="modal-item"><i class="fas fa-cube color-2"></i><span>OOPS</span></div>
+                <div data-subject="dsa" class="modal-item"><i class="fas fa-code color-3"></i><span>DSA</span></div>
+                <div data-subject="java" class="modal-item"><i class="fab fa-java color-4"></i><span>JAVA</span></div>
+                <div data-subject="dbms" class="modal-item"><i class="fas fa-database color-5"></i><span>DBMS</span>
                 </div>
-                <div class="progress-circle p-50"><span>12:15</span></div>
-            </div>
-
-            <div class="activity-card">
-                <div class="subject-icon"><i class="fas fa-globe"></i></div>
-                <div class="subject-info">
-                    <h4>Web Development</h4>
-                    <p>25 Questions</p>
+                <div data-subject="data-mining" class="modal-item"><i class="fas fa-microchip color-1"></i><span>Data
+                        Mining</span></div>
+                <div data-subject="analytics" class="modal-item"><i
+                        class="fas fa-chart-line color-2"></i><span>Analytics</span></div>
+                <div data-subject="python" class="modal-item"><i class="fab fa-python color-3"></i><span>Python</span>
                 </div>
-                <div class="progress-circle p-90"><span>27:00</span></div>
+                <div data-subject="web-dev" class="modal-item"><i class="fas fa-globe color-4"></i><span>Web Dev</span>
+                </div>
             </div>
         </div>
-    </section>
-
-    <!-- Bottom Navigation Bar -->
-    <nav class="bottom-nav">
-        <i class="fas fa-home"></i>
-        <!-- <i class="fas fa-th-large"></i> -->
-        <i class="fas fa-heart" id="fav-btn"></i>
-        <i class="fas fa-user"></i>
-    </nav>
-</div>
-
-<!-- Sidebar Menu -->
-<div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <div class="user-info">
-            <div class="avatar"></div>
-            <span id="sidebar-user-name">User</span>
-        </div>
-        <button id="close-sidebar"><i class="fas fa-times"></i></button>
     </div>
-    <div class="sidebar-content">
-        <h3>Subjects</h3>
-        <ul class="sidebar-list">
-            <li><a href="quiz.html?subject=prog-meth"><i class="fas fa-laptop-code"></i> Prog. Meth.</a></li>
-            <li><a href="quiz.html?subject=oops"><i class="fas fa-cube"></i> OOPS</a></li>
-            <li><a href="quiz.html?subject=dsa"><i class="fas fa-code"></i> DSA</a></li>
-            <li><a href="quiz.html?subject=java"><i class="fab fa-java"></i> JAVA</a></li>
-            <li><a href="quiz.html?subject=dbms"><i class="fas fa-database"></i> DBMS</a></li>
-            <li><a href="quiz.html?subject=data-mining"><i class="fas fa-microchip"></i> Data Mining</a></li>
-            <li><a href="quiz.html?subject=analytics"><i class="fas fa-chart-line"></i> Analytics</a></li>
-            <li><a href="quiz.html?subject=python"><i class="fab fa-python"></i> Python</a></li>
-            <li><a href="quiz.html?subject=web-dev"><i class="fas fa-globe"></i> Web Dev</a></li>
-        </ul>
-        <div class="sidebar-footer">
-            <div class="dark-mode-toggle">
-                <span>Dark Mode</span>
-                <label class="switch">
-                    <input type="checkbox" id="dark-mode-switch">
-                    <span class="slider round"></span>
-                </label>
+
+    <!-- Time Selection Modal -->
+    <div id="time-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Select Time</h2>
+                <span class="close-modal close-time-modal">&times;</span>
             </div>
-            <button id="sidebar-logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
-    </div>
-</div>
-
-<!-- Subject Selection Modal -->
-<div id="subject-modal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>Select a Subject</h2>
-            <span class="close-modal">&times;</span>
-        </div>
-        <div class="modal-grid">
-            <div data-subject="prog-meth" class="modal-item"><i class="fas fa-laptop-code color-1"></i><span>Prog. Meth.</span></div>
-            <div data-subject="oops" class="modal-item"><i class="fas fa-cube color-2"></i><span>OOPS</span></div>
-            <div data-subject="dsa" class="modal-item"><i class="fas fa-code color-3"></i><span>DSA</span></div>
-            <div data-subject="java" class="modal-item"><i class="fab fa-java color-4"></i><span>JAVA</span></div>
-            <div data-subject="dbms" class="modal-item"><i class="fas fa-database color-5"></i><span>DBMS</span></div>
-            <div data-subject="data-mining" class="modal-item"><i class="fas fa-microchip color-1"></i><span>Data Mining</span></div>
-            <div data-subject="analytics" class="modal-item"><i class="fas fa-chart-line color-2"></i><span>Analytics</span></div>
-            <div data-subject="python" class="modal-item"><i class="fab fa-python color-3"></i><span>Python</span></div>
-            <div data-subject="web-dev" class="modal-item"><i class="fas fa-globe color-4"></i><span>Web Dev</span></div>
-        </div>
-    </div>
-</div>
-
-<!-- Time Selection Modal -->
-<div id="time-modal" class="modal">
-    <div class="modal-content" style="max-width: 400px;">
-        <div class="modal-header">
-            <h2>Select Time</h2>
-            <span class="close-modal close-time-modal">&times;</span>
-        </div>
-        <div class="time-grid">
-            <button class="time-btn" data-time="15">15 Minutes</button>
-            <button class="time-btn" data-time="20">20 Minutes</button>
-            <button class="time-btn" data-time="30">30 Minutes</button>
-        </div>
-    </div>
-</div>
-
-<!-- User Profile Modal -->
-<div id="profile-modal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>User Profile</h2>
-            <span class="close-modal close-profile-modal">&times;</span>
-        </div>
-        <div class="profile-stats">
-            <div class="stat-item">
-                <h3>Quizzes Attempted</h3>
-                <p id="total-quizzes">0</p>
-            </div>
-            <div class="stat-item">
-                <h3>Average Score</h3>
-                <p id="average-score">0%</p>
+            <div class="time-grid">
+                <button class="time-btn" data-time="15">15 Minutes</button>
+                <button class="time-btn" data-time="20">20 Minutes</button>
+                <button class="time-btn" data-time="30">30 Minutes</button>
             </div>
         </div>
-        <div class="avatar-selection">
-            <h3>Choose Avatar</h3>
-            <div class="avatar-grid">
-                <img src="pic.png" class="avatar-option">
-                <img src="pic1.png" class="avatar-option">
-                <img src="pic2.avif" class="avatar-option">
-                <img src="pic3.avif" class="avatar-option">
-                <img src="pic4.png" class="avatar-option">
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Profile</h2>
+                <span class="close-modal close-profile-modal">&times;</span>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <h3>Quizzes Attempted</h3>
+                    <p id="total-quizzes">0</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Average Score</h3>
+                    <p id="average-score">0%</p>
+                </div>
+            </div>
+            <div class="avatar-selection">
+                <h3>Choose Avatar</h3>
+                <div class="avatar-grid">
+                    <img src="pic.png" alt="Avatar 1" class="avatar-option">
+                    <img src="pic1.png" alt="Avatar 2" class="avatar-option">
+                    <img src="pic2.avif" alt="Avatar 3" class="avatar-option">
+                    <img src="pic3.avif" alt="Avatar 4" class="avatar-option">
+                    <img src="pic4.png" alt="Avatar 5" class="avatar-option">
+                </div>
+            </div>
+            <div class="performance-chart">
+                <h3>Performance History</h3>
+                <div class="chart-container" id="chart-container"></div>
+            </div>
+            <div class="subject-performance">
+                <h3>Subject-wise Performance</h3>
+                <div id="subject-stats-container"></div>
+            </div>
+            <button id="modal-logout-btn" class="logout-btn" style="margin-top: 20px;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favorites-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Favorites</h2>
+                <span class="close-modal close-fav-modal">&times;</span>
+            </div>
+            <div id="favorites-list" class="favorites-list"></div>
+            <button id="add-fav-btn" class="action-btn"><i class="fas fa-plus"></i> Add Favorites</button>
+
+            <div id="fav-selection-view" style="display: none; margin-top: 20px;">
+                <h3>Select Subjects</h3>
+                <div class="fav-selection-grid" id="fav-selection-grid"></div>
+                <button id="done-fav-btn" class="action-btn" style="margin-top: 15px;">Done</button>
             </div>
         </div>
-        <div class="performance-chart">
-            <h3>Performance History</h3>
-            <div class="chart-container" id="chart-container"></div>
-        </div>
-        <div class="subject-performance">
-            <h3>Subject-wise Performance</h3>
-            <div id="subject-stats-container"></div>
-        </div>
-        <button id="modal-logout-btn" class="logout-btn" style="margin-top: 20px;">Logout</button>
     </div>
-</div>
 
-<!-- Favorites Modal -->
-<div id="favorites-modal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>My Favorites</h2>
-            <span class="close-modal close-fav-modal">&times;</span>
-        </div>
-        <div id="favorites-list" class="favorites-list"></div>
-        <button id="add-fav-btn" class="action-btn"><i class="fas fa-plus"></i> Add Favorites</button>
-        
-        <div id="fav-selection-view" style="display: none; margin-top: 20px;">
-            <h3>Select Subjects</h3>
-            <div class="fav-selection-grid" id="fav-selection-grid"></div>
-            <button id="done-fav-btn" class="action-btn" style="margin-top: 15px;">Done</button>
-        </div>
-    </div>
-</div>
-
-<script src="inside.js"></script>
+    <script src="inside.js"></script>
 </body>
+
 </html>

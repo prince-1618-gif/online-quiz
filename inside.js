@@ -15,7 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- User-specific LocalStorage Keys ---
     const currentUser = localStorage.getItem('currentUser');
-    // If no user, redirect or handle gracefully. For now, we assume user exists.
+    if (!currentUser) {
+        window.location.href = 'welcome.html';
+        return;
+    }
     const avatarKey = `${currentUser}_userAvatar`;
     const pointsKey = `${currentUser}_userTotalPoints`;
     const activitiesKey = `${currentUser}_recentActivities`;
@@ -39,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateAvatarDisplay(url) {
         avatarElements.forEach(el => {
             el.style.backgroundImage = `url('${url}')`;
-            el.style.backgroundColor = 'transparent'; 
+            el.style.backgroundColor = 'transparent';
         });
     }
 
@@ -65,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- User Profile & Logout Logic ---
     const userProfile = document.getElementById('user-profile');
     const userNameSpan = userProfile.querySelector('span');
-    
+
     // Display current user ID from Login
     if (currentUser) {
         userNameSpan.textContent = currentUser;
@@ -76,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const createQuizBtn = document.querySelector('.create-quiz-btn');
     if (userRole === 'teacher' && createQuizBtn) {
         createQuizBtn.style.display = 'inline-block';
-        
+
         createQuizBtn.addEventListener('click', () => {
             alert('Create Quiz feature coming soon!');
         });
@@ -103,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Generate Chart
         const chartContainer = document.getElementById('chart-container');
         chartContainer.innerHTML = '';
-        
+
         if (activities.length === 0) {
             chartContainer.innerHTML = '<p style="width:100%; text-align:center; color:var(--text-light); font-size:0.8rem;">No data available</p>';
         } else {
@@ -117,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 bar.title = `${act.subject}: ${Math.round(percent)}%`;
                 chartContainer.appendChild(bar);
             });
-            
+
             // Calculate Average
             activities.forEach(act => {
                 totalScorePercent += (act.score / act.total) * 100;
@@ -134,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (subjectStatsContainer) {
             subjectStatsContainer.innerHTML = '';
             const subjectStats = {};
-            
+
             activities.forEach(act => {
                 if (!subjectStats[act.subject]) {
                     subjectStats[act.subject] = { score: 0, total: 0 };
@@ -149,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 for (const [subject, data] of Object.entries(subjectStats)) {
                     const percent = Math.round((data.score / data.total) * 100);
                     const formattedSubject = subject.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-                    
+
                     const div = document.createElement('div');
                     div.className = 'subject-stat-item';
                     div.innerHTML = `
@@ -182,10 +185,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Logout Action inside Modal
     if (modalLogoutBtn) {
         modalLogoutBtn.addEventListener('click', () => {
-            if(confirm('Do you want to logout?')) {
+            if (confirm('Do you want to logout?')) {
                 localStorage.removeItem('currentUser');
+                localStorage.removeItem('currentUserId');
                 localStorage.removeItem('userRole');
-                window.location.href = 'homepage.html';
+                window.location.href = 'index.html';
             }
         });
     }
@@ -244,16 +248,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sidebarLogout) {
         sidebarLogout.addEventListener('click', () => {
-            if(confirm('Do you want to logout?')) {
+            if (confirm('Do you want to logout?')) {
                 localStorage.removeItem('currentUser');
+                localStorage.removeItem('currentUserId');
                 localStorage.removeItem('userRole');
-                window.location.href = 'homepage.html';
+                window.location.href = 'index.html';
             }
         });
     }
 
     if (darkModeSwitch) {
-        darkModeSwitch.addEventListener('change', function(e) {
+        darkModeSwitch.addEventListener('change', function (e) {
             if (e.target.checked) {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 localStorage.setItem('theme', 'dark');
@@ -287,25 +292,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Bottom Navigation Active State ---
     const navItems = document.querySelectorAll('.bottom-nav i');
-    
+    const bottomNavHome = document.querySelector('.bottom-nav .fa-home');
+
+    function setActiveNav(target) {
+        navItems.forEach(nav => nav.classList.remove('active'));
+        if (target) target.classList.add('active');
+    }
+
     navItems.forEach(item => {
-        // Add click event to switch active class on navigation items
         item.addEventListener('click', () => {
-            navItems.forEach(nav => nav.classList.remove('active'));
-            item.classList.add('active');
+            setActiveNav(item);
         });
     });
+
+    if (bottomNavHome) {
+        bottomNavHome.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 
     // --- Render Recent Activity from LocalStorage ---
     const activityList = document.querySelector('.activity-list');
     const recentActivities = JSON.parse(localStorage.getItem(activitiesKey)) || [];
 
     if (recentActivities.length > 0) {
-        activityList.innerHTML = ''; // Clear hardcoded content
+        activityList.innerHTML = ''; // Clear placeholder
 
         recentActivities.forEach(act => {
             const info = subjectMap[act.subject] || { icon: 'fas fa-question', title: act.subject };
-            const percent = Math.round((act.score / act.total) * 100);
+            const rawPercent = Math.round((act.score / act.total) * 100);
+            const clampedPercent = Math.max(0, Math.min(100, rawPercent));
 
             const card = document.createElement('div');
             card.className = 'activity-card';
@@ -315,9 +331,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h4>${info.title}</h4>
                     <p>Score: ${act.score}/${act.total}</p>
                 </div>
-                <div class="progress-circle" style="background: conic-gradient(var(--primary-blue) ${percent}%, #eee 0%); border: none;">
-                    <div style="background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <span style="font-size: 0.6rem;">${percent}%</span>
+                <div class="progress-circle" style="background: conic-gradient(var(--primary-blue) ${clampedPercent}%, #eee 0%); border: none;">
+                    <div style="background: var(--card-bg); color: var(--text-dark); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 0.6rem;">${rawPercent}%</span>
                     </div>
                 </div>
             `;
@@ -375,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const href = link.getAttribute('href');
             const urlParams = new URLSearchParams(href.split('?')[1]);
             selectedSubject = urlParams.get('subject');
-            
+
             // Close sidebar if open
             const sidebar = document.getElementById('sidebar');
             if (sidebar) sidebar.classList.remove('active');
@@ -398,6 +414,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeTimeModal && timeModal) {
         closeTimeModal.addEventListener('click', () => {
             timeModal.style.display = "none";
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target == timeModal) {
+                timeModal.style.display = "none";
+            }
         });
     }
 
@@ -428,8 +449,14 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class="${info.icon}" style="color: var(--primary-blue);"></i>
                             <span>${info.title}</span>
                         </div>
-                        <a href="quiz.html?subject=${subjectKey}" style="color: var(--primary-blue); text-decoration: none; font-size: 0.9rem;">Play</a>
+                        <a href="quiz.html?subject=${subjectKey}" class="fav-play-link" data-subject="${subjectKey}" style="color: var(--primary-blue); text-decoration: none; font-size: 0.9rem; font-weight: 600;">Play</a>
                     `;
+                    div.querySelector('.fav-play-link').addEventListener('click', (e) => {
+                        e.preventDefault();
+                        selectedSubject = subjectKey;
+                        if (favModal) favModal.style.display = 'none';
+                        if (timeModal) timeModal.style.display = 'flex';
+                    });
                     favoritesList.appendChild(div);
                 }
             });
@@ -444,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const div = document.createElement('div');
             div.className = `fav-select-item ${favorites.includes(key) ? 'selected' : ''}`;
             div.innerHTML = `<i class="${info.icon}"></i><span>${info.title}</span>`;
-            
+
             div.addEventListener('click', () => {
                 let currentFavs = JSON.parse(localStorage.getItem(favoritesKey)) || [];
                 if (currentFavs.includes(key)) {
@@ -485,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 favModal.style.display = 'none';
             });
         }
-        
+
         window.addEventListener('click', (e) => {
             if (e.target == favModal) {
                 favModal.style.display = "none";

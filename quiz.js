@@ -6,8 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const subjectTitle = document.getElementById('subject-title');
     const questionText = document.getElementById('question-text');
     const optionsList = document.getElementById('options-list');
+    const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
-    const markReviewBtn = document.getElementById('mark-review-btn'); // New button
+    const markReviewBtn = document.getElementById('mark-review-btn');
+    const submitQuizBtn = document.getElementById('submit-quiz-btn');
     const currentQSpan = document.getElementById('current-q');
     const totalQSpan = document.getElementById('total-q');
     const timeDisplay = document.getElementById('time');
@@ -15,32 +17,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Get current user to create user-specific storage keys
     const currentUser = localStorage.getItem('currentUser');
-    const pointsKey = `${currentUser}_userTotalPoints`;
-    const activitiesKey = `${currentUser}_recentActivities`;
+    const pointsKey = currentUser ? `${currentUser}_userTotalPoints` : null;
+    const activitiesKey = currentUser ? `${currentUser}_recentActivities` : null;
 
     let currentQuestionIndex = 0;
-    let score = 0;
     let questions = [];
     let timerInterval;
-    let totalTime = (parseInt(timeParam) || 15) * 60; // Default to 15 min if not set
+    let isSubmitted = false;
+    let totalTime = (parseInt(timeParam, 10) || 15) * 60; // Default to 15 min if not set
 
-    // --- This function loads questions from the local quizData object ---
-    function getQuestions(subject) {
-        console.log(`Loading questions for subject: ${subject}`);
-        return quizData[subject];
+    function getQuestions(subjectKey) {
+        return typeof quizData !== 'undefined' ? quizData[subjectKey] : null;
     }
 
     // Load Questions based on Subject
     if (!subject) {
         subjectTitle.textContent = "No Subject Selected";
         questionText.textContent = "Please go back to the dashboard and select a subject to start a quiz.";
+        if (prevBtn) prevBtn.style.display = 'none';
         if (nextBtn) nextBtn.style.display = 'none';
+        if (markReviewBtn) markReviewBtn.style.display = 'none';
         if (numericGrid) numericGrid.parentElement.style.display = 'none';
     } else {
-        let allQuestions = getQuestions(subject);
+        const allQuestions = getQuestions(subject);
 
-        if (allQuestions) {
-            const questionLimit = parseInt(timeParam) || 15;
+        if (allQuestions && allQuestions.length > 0) {
+            const questionLimit = parseInt(timeParam, 10) || 15;
 
             // Separate real and placeholder questions
             const realQuestions = allQuestions.filter(q => !q.question.includes('(Placeholder)'));
@@ -59,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 questions = questions.concat(placeholderQuestions.slice(0, needed));
             }
 
-            // Final slice and map to add state
             questions = questions.slice(0, questionLimit).map(q => ({
                 ...q,
                 isVisited: false,
@@ -68,46 +69,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 userAnswer: null
             }));
 
-            subjectTitle.textContent = subject.replace('-', ' ').toUpperCase();
+            subjectTitle.textContent = subject.replace(/-/g, ' ').toUpperCase();
             totalQSpan.textContent = questions.length;
 
-            startTimer(); // Start global timer
+            startTimer();
             createNavigationPalette();
-            updatePalette(); // Initial palette state
             loadQuestion();
         } else {
             subjectTitle.textContent = "Subject Not Found";
             questionText.textContent = "Could not load questions for this subject. Please try again or select a different one.";
-            if (nextBtn) nextBtn.style.display = "none";
-            if (numericGrid) numericGrid.parentElement.style.display = "none";
+            if (prevBtn) prevBtn.style.display = 'none';
+            if (nextBtn) nextBtn.style.display = 'none';
+            if (markReviewBtn) markReviewBtn.style.display = 'none';
+            if (numericGrid) numericGrid.parentElement.style.display = 'none';
         }
     }
 
-    // Function to generate sidebar buttons dynamically
+    // Generate sidebar palette buttons dynamically
     function createNavigationPalette() {
         if (!numericGrid) return;
         numericGrid.innerHTML = '';
         questions.forEach((_, index) => {
             const btn = document.createElement('button');
             btn.textContent = index + 1;
-            btn.classList.add('num-btn', 'not-visited'); // Default state
+            btn.classList.add('num-btn', 'not-visited');
             btn.addEventListener('click', () => jumpToQuestion(index));
             numericGrid.appendChild(btn);
         });
     }
 
-    // Function to handle jumping to a specific question
     function jumpToQuestion(index) {
         currentQuestionIndex = index;
         loadQuestion();
     }
 
-    // Function to load a single question
     function loadQuestion() {
-        if (currentQuestionIndex >= questions.length) return;
+        if (currentQuestionIndex < 0 || currentQuestionIndex >= questions.length) return;
 
         const currentQuestion = questions[currentQuestionIndex];
-        currentQuestion.isVisited = true; // Mark as visited
+        currentQuestion.isVisited = true;
 
         questionText.textContent = currentQuestion.question;
         optionsList.innerHTML = '';
@@ -117,15 +117,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const button = document.createElement('button');
             button.textContent = option;
             button.classList.add('option-btn');
-            // If an answer was already selected, show it
             if (currentQuestion.userAnswer === index) {
                 button.classList.add('selected');
             }
-            button.addEventListener('click', () => selectOption(button, index));
+            button.addEventListener('click', () => selectOption(index));
             optionsList.appendChild(button);
         });
 
-        // Update Mark for Review button text based on current question's state
+        if (prevBtn) {
+            prevBtn.disabled = currentQuestionIndex === 0;
+        }
+        if (nextBtn) {
+            nextBtn.textContent = currentQuestionIndex === questions.length - 1 ? 'Finish' : 'Next';
+        }
         if (markReviewBtn) {
             markReviewBtn.textContent = currentQuestion.isMarkedForReview ? 'Unmark Review' : 'Mark for Review';
         }
@@ -133,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updatePalette();
     }
 
-    // Function to update the question palette styles
     function updatePalette() {
         if (!numericGrid) return;
         const numButtons = document.querySelectorAll('.num-btn');
@@ -141,7 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const qState = questions[idx];
             btn.classList.remove('active', 'answered', 'not-visited', 'visited', 'marked-for-review');
 
-            if (qState.isAnswered) {
+            if (qState.isMarkedForReview) {
+                btn.classList.add('marked-for-review');
+            } else if (qState.isAnswered) {
                 btn.classList.add('answered');
             } else if (qState.isVisited) {
                 btn.classList.add('visited');
@@ -149,17 +154,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.classList.add('not-visited');
             }
 
-            if (qState.isMarkedForReview) {
-                btn.classList.add('marked-for-review');
-            }
-
             if (idx === currentQuestionIndex) {
                 btn.classList.add('active');
             }
         });
+
+        updatePaletteCounts();
     }
 
-    // Function to update the counts in the palette legend
     function updatePaletteCounts() {
         let answeredCount = 0;
         let notAnsweredCount = 0;
@@ -173,25 +175,30 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!q.isVisited) notVisitedCount++;
         });
 
-        document.getElementById('answered-count').textContent = answeredCount;
-        document.getElementById('not-answered-count').textContent = notAnsweredCount;
-        document.getElementById('marked-count').textContent = markedCount;
-        document.getElementById('not-visited-count').textContent = questions.length - (answeredCount + notAnsweredCount);
+        const answeredEl = document.getElementById('answered-count');
+        const notAnsweredEl = document.getElementById('not-answered-count');
+        const markedEl = document.getElementById('marked-count');
+        const notVisitedEl = document.getElementById('not-visited-count');
+
+        if (answeredEl) answeredEl.textContent = answeredCount;
+        if (notAnsweredEl) notAnsweredEl.textContent = notAnsweredCount;
+        if (markedEl) markedEl.textContent = markedCount;
+        if (notVisitedEl) notVisitedEl.textContent = notVisitedCount;
     }
 
-    // Function to handle option selection
-    function selectOption(selectedButton, index) {
+    function selectOption(index) {
         questions[currentQuestionIndex].userAnswer = index;
         questions[currentQuestionIndex].isAnswered = true;
 
         const options = document.querySelectorAll('.option-btn');
-        options.forEach(btn => {
-            btn.classList.remove('selected');
-        });
-        options[index].classList.add('selected');
+        options.forEach(btn => btn.classList.remove('selected'));
+        if (options[index]) {
+            options[index].classList.add('selected');
+        }
+
+        updatePalette();
     }
 
-    // Function to start the quiz timer
     function startTimer() {
         updateTimeDisplay();
 
@@ -207,85 +214,109 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1000);
     }
 
-    // Function to handle moving to the next question
-    function handleNextQuestion(autoMove = false) {
-        const currentQuestion = questions[currentQuestionIndex];
-        if (!autoMove && currentQuestion.userAnswer === null) {
-            alert("Please select an option!");
-            return;
-        }
-
-        // Score is calculated only when moving to the next question
-        if (currentQuestion.userAnswer === currentQuestion.answer) {
-            score += 6;
-            let totalPoints = parseInt(localStorage.getItem(pointsKey)) || 0;
-            localStorage.setItem(pointsKey, totalPoints + 6);
-        } else {
-            score -= 1.50;
-        }
-
-        currentQuestionIndex++;
-        selectedOptionIndex = null;
-
-        if (currentQuestionIndex < questions.length) {
+    function handleNextQuestion() {
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
             loadQuestion();
         } else {
-            // All questions answered, calculate final score for the last question
-            showResults();
+            const unanswered = questions.filter(q => !q.isAnswered).length;
+            const msg = unanswered > 0
+                ? `You have ${unanswered} unanswered question(s). Submit quiz now?`
+                : 'Submit quiz and view your score?';
+            if (confirm(msg)) {
+                showResults();
+            }
         }
     }
 
-    // Function to handle Mark for Review
+    function handlePrevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            loadQuestion();
+        }
+    }
+
     function handleMarkForReview() {
         const currentQuestion = questions[currentQuestionIndex];
         currentQuestion.isMarkedForReview = !currentQuestion.isMarkedForReview;
-        // Toggle button text
         if (markReviewBtn) {
             markReviewBtn.textContent = currentQuestion.isMarkedForReview ? 'Unmark Review' : 'Mark for Review';
         }
         updatePalette();
     }
 
-    if (markReviewBtn) {
-        markReviewBtn.addEventListener('click', handleMarkForReview);
-    }
-
-    // Function to update the timer display
     function updateTimeDisplay() {
         const minutes = Math.floor(totalTime / 60);
         const seconds = totalTime % 60;
         timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
     }
 
-    nextBtn.addEventListener('click', () => handleNextQuestion(false));
-    
-    // Function to show quiz results
+    if (prevBtn) prevBtn.addEventListener('click', handlePrevQuestion);
+    if (nextBtn) nextBtn.addEventListener('click', handleNextQuestion);
+    if (markReviewBtn) markReviewBtn.addEventListener('click', handleMarkForReview);
+    if (submitQuizBtn) {
+        submitQuizBtn.addEventListener('click', () => {
+            const unanswered = questions.filter(q => !q.isAnswered).length;
+            const msg = unanswered > 0
+                ? `You have ${unanswered} unanswered question(s). Are you sure you want to submit?`
+                : 'Are you sure you want to submit the quiz?';
+            if (confirm(msg)) {
+                showResults();
+            }
+        });
+    }
+
+    // Calculate score accurately across all questions and display results
     function showResults() {
-        clearInterval(timerInterval); // Stop timer
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(timerInterval);
 
-        // Note: The current scoring logic calculates score on 'Next' click.
-        // The last question's score isn't processed if time runs out or it's the last one.
-        // This could be improved, but for now, we'll stick to the existing logic.
-        // Save Activity to LocalStorage
-        const activity = {
-            subject: subject,
-            score: score,
-            total: questions.length * 6,
-            date: new Date().toLocaleDateString()
-        };
-        let activities = JSON.parse(localStorage.getItem(activitiesKey)) || [];
-        activities.unshift(activity); // Add to top
-        if (activities.length > 50) activities.pop(); // Keep last 50
-        localStorage.setItem(activitiesKey, JSON.stringify(activities));
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
 
-        // Result page layout full block banana taaki sidebar us samay chup jaye
+        questions.forEach(q => {
+            if (q.userAnswer === null) {
+                unansweredCount++;
+            } else if (q.userAnswer === q.answer) {
+                correctCount++;
+            } else {
+                wrongCount++;
+            }
+        });
+
+        const finalScore = correctCount * 6 - wrongCount * 1.5;
+        const maxScore = questions.length * 6;
+
+        if (pointsKey && activitiesKey) {
+            const totalPoints = parseInt(localStorage.getItem(pointsKey), 10) || 0;
+            localStorage.setItem(pointsKey, totalPoints + correctCount * 6);
+
+            const activity = {
+                subject: subject,
+                score: finalScore,
+                total: maxScore,
+                date: new Date().toLocaleDateString()
+            };
+            const activities = JSON.parse(localStorage.getItem(activitiesKey)) || [];
+            activities.unshift(activity);
+            if (activities.length > 50) activities.pop();
+            localStorage.setItem(activitiesKey, JSON.stringify(activities));
+        }
+
         const layoutWrapper = document.querySelector('.quiz-layout');
         if (layoutWrapper) {
             layoutWrapper.innerHTML = `
                 <div class="quiz-container" style="max-width: 600px; margin: 0 auto;">
                     <h2>Quiz Completed!</h2>
-                    <p style="font-size: 1.5rem; margin: 20px 0;">Your Score: ${score} / ${questions.length * 6}</p>
-                    <a href="inside.html" style="text-decoration: none; background: #6C63FF; color: white; padding: 10px 20px; border-radius: 5px; display: inline-block;">Back to Dashboard</a>
+                    <p style="font-size: 1.5rem; margin: 20px 0; font-weight: 600;">Your Score: ${finalScore} / ${maxScore}</p>
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 25px; font-size: 0.95rem; color: #555;">
+                        <span style="color: #2e7d32;">Correct: ${correctCount}</span>
+                        <span style="color: #c62828;">Wrong: ${wrongCount}</span>
+                        <span>Unanswered: ${unansweredCount}</span>
+                    </div>
+                    <a href="inside.html" style="text-decoration: none; background: #6C63FF; color: white; padding: 12px 24px; border-radius: 8px; display: inline-block; font-weight: 600;">Back to Dashboard</a>
                 </div>
             `;
         }

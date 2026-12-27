@@ -211,6 +211,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .quiz-footer span {
@@ -226,7 +228,16 @@ body {
     font-size: 1rem;
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, opacity 0.2s ease;
+}
+
+.action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#prev-btn {
+    background-color: #6c757d;
 }
 
 #mark-review-btn {

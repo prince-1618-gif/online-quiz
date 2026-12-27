@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="login.css">
-    <title>Student login</title>
+    <title>Student Login</title>
 </head>
 <body>
     <!-- Animated Background Shapes -->
@@ -23,43 +23,48 @@
 
     <!-- Login Container -->
     <div class="login-box">
-        <h1>Student login</h1>
+        <h1>Student Login</h1>
         <!-- Login Form Card -->
         <div class="card">
-            <form>
-                <label>Enter your Enrollment:</label>
+            <form id="studentLoginForm">
+                <label for="studentId">Enter your Enrollment:</label>
                 <input type="text" id="studentId" placeholder="Enrollment No." required>
-                <label>Enter your Password</label>
+                <label for="password">Enter your Password:</label>
                 <input type="password" id="password" placeholder="Password" required>
                 <a href="forgot-password.html?role=student" class="forgot-password-link">Forgot Password?</a>
+                <div class="buttons">
+                    <button type="submit" id="loginBtn">Login</button>
+                </div>
             </form>
             <div class="buttons">
-                <button type="submit" id="loginBtn">Login</button>
                 <p class="new">Create new account</p>
-                <button type="submit" class="signup-btn">Sign-up</button>
+                <button type="button" class="signup-btn">Sign-up</button>
             </div>
         </div>
     </div>
     <script>
         // Handle Sign-up button click
-        document.querySelector('.signup-btn').addEventListener('click', function(e) {
-            e.preventDefault();
+        document.querySelector('.signup-btn').addEventListener('click', function() {
             window.location.href = 'stud-sign.html';
         });
 
-        // Handle Login button click
-        document.querySelector('#loginBtn').addEventListener('click', function(e) {
+        // Handle Login form submit
+        document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const studentId = document.getElementById('studentId').value;
+            const studentId = document.getElementById('studentId').value.trim();
             const password = document.getElementById('password').value;
-            const storedUser = JSON.parse(localStorage.getItem('studentUser'));
 
-            if(storedUser && studentId === storedUser.id && password === storedUser.pass) {
-                localStorage.setItem('currentUser', storedUser.name || studentId);
+            const studentUsers = JSON.parse(localStorage.getItem('studentUsers')) || {};
+            const legacyUser = JSON.parse(localStorage.getItem('studentUser'));
+            const matchedUser = studentUsers[studentId] || (legacyUser && legacyUser.id === studentId ? legacyUser : null);
+
+            if (matchedUser && password === matchedUser.pass) {
+                localStorage.setItem('currentUser', matchedUser.name || studentId);
+                localStorage.setItem('currentUserId', studentId);
                 localStorage.setItem('userRole', 'student');
                 window.location.href = 'inside.html';
             } else {
-                alert('Invalid Enrollment No. or Password. Please Sign-up first.');
+                alert('Invalid Enrollment No. or Password. Please check your credentials or Sign-up first.');
             }
         });
     </script>

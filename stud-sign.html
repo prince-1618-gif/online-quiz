@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration System - Login</title>
+    <title>Student Registration - Sign Up</title>
     <link rel="stylesheet" href="signup.css">
 </head>
 <body>
@@ -15,10 +15,10 @@
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User Icon">
             </div>
             <h2>Student Registration System</h2>
-            
+
             <div class="register-section">
-                <p>Register your Account</p>
-                <button class="btn btn">Sign up</button>
+                <p>Already have an account?</p>
+                <a href="studentlogin.html"><button type="button" class="btn btn-outline">Login</button></a>
             </div>
         </div>
 
@@ -26,28 +26,30 @@
         <div class="right-panel">
             <div class="form-container">
                 <h1>Sign-up Account</h1>
-                <p class="subtitle">Sign in to continue your progress</p>
+                <p class="subtitle">Create your student account to start taking quizzes</p>
 
-                <form>
+                <form id="signup-form">
                     <div class="input-group">
-                        <label for="Username">Username</label>
-                        <input type="text" id="username" name="username" required>
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Letters and spaces only" required>
                     </div>
 
                     <div class="input-group">
                         <label for="student-id">Student ID</label>
-                        <input type="text" id="student-id" name="student-id" required>
+                        <input type="text" id="student-id" name="student-id" placeholder="Numeric ID" required>
                     </div>
 
                     <div class="input-group">
                         <label for="password">Generate Password</label>
-                        <input type="password" id="password" name="password" required>
+                        <input type="password" id="password" name="password" minlength="4" required>
                     </div>
 
                     <div class="input-group">
                         <label for="confirm-password">Confirm Password</label>
-                        <input type="password" id="confirm-password" name="confirm-password" required>
+                        <input type="password" id="confirm-password" name="confirm-password" minlength="4" required>
                     </div>
+
+                    <p id="form-error" style="color: #a61d33; font-size: 0.85rem; margin-bottom: 12px; min-height: 1.1em;"></p>
 
                     <div class="checkbox-group">
                         <input type="checkbox" id="show-password">
@@ -59,65 +61,72 @@
         </div>
     </div>
     <script>
+        const formError = document.getElementById('form-error');
+        const usernameInput = document.getElementById('username');
+        const idInput = document.getElementById('student-id');
+
         // Handle Student Sign-up Logic
-        document.querySelector('.btn-solid').addEventListener('click', function(e) {
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const username = document.getElementById('username').value;
-            const id = document.getElementById('student-id').value;
+            formError.textContent = '';
+
+            const username = usernameInput.value.trim();
+            const id = idInput.value.trim();
             const pass = document.getElementById('password').value;
             const confirmPass = document.getElementById('confirm-password').value;
 
-            // Validation regex
             const alphaRegex = /^[a-zA-Z\s]+$/;
             const numericRegex = /^[0-9]+$/;
 
-            if(!id || !pass || !username || !confirmPass) {
-                alert('Please fill in all fields.');
+            if (!id || !pass || !username || !confirmPass) {
+                formError.textContent = 'Please fill in all fields.';
                 return;
             }
-
-            if (pass !== confirmPass) {
-                alert('Passwords do not match.');
-                return;
-            }
-
             if (!alphaRegex.test(username)) {
-                alert('Username can only contain alphabets and spaces.');
+                formError.textContent = 'Username can only contain alphabets and spaces.';
                 return;
             }
-
             if (!numericRegex.test(id)) {
-                alert('Student ID can only contain numeric digits.');
+                formError.textContent = 'Student ID can only contain numeric digits.';
+                return;
+            }
+            if (pass !== confirmPass) {
+                formError.textContent = 'Passwords do not match.';
                 return;
             }
 
-            localStorage.setItem('studentUser', JSON.stringify({id: id, pass: pass, name: username}));
+            const studentUsers = JSON.parse(localStorage.getItem('studentUsers')) || {};
+            studentUsers[id] = { id, pass, name: username };
+            localStorage.setItem('studentUsers', JSON.stringify(studentUsers));
+            localStorage.setItem('studentUser', JSON.stringify({ id, pass, name: username }));
+
             alert('Sign-up Successful! Please Login.');
             window.location.href = 'studentlogin.html';
         });
 
         // Show/Hide Password Logic
         document.getElementById('show-password').addEventListener('change', function() {
-            const passwordInput = document.getElementById('password');
-            const confirmPasswordInput = document.getElementById('confirm-password');
             const newType = this.checked ? 'text' : 'password';
-            passwordInput.type = newType;
-            confirmPasswordInput.type = newType;
+            document.getElementById('password').type = newType;
+            document.getElementById('confirm-password').type = newType;
         });
 
-        // Real-time validation for Username (No numbers allowed)
-        document.getElementById('username').addEventListener('input', function() {
-            if (/\d/.test(this.value)) {
-                alert('Username cannot contain numbers.');
-                this.value = this.value.replace(/\d/g, '');
+        // Inline sanitization without disruptive alerts
+        usernameInput.addEventListener('input', function() {
+            if (/[^a-zA-Z\s]/.test(this.value)) {
+                formError.textContent = 'Username can only contain letters and spaces.';
+                this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+            } else {
+                formError.textContent = '';
             }
         });
 
-        // Real-time validation for Student ID (No alphabets allowed)
-        document.getElementById('student-id').addEventListener('input', function() {
-            if (/[a-zA-Z]/.test(this.value)) {
-                alert('Student ID cannot contain alphabets.');
-                this.value = this.value.replace(/[a-zA-Z]/g, '');
+        idInput.addEventListener('input', function() {
+            if (/[^0-9]/.test(this.value)) {
+                formError.textContent = 'Student ID can only contain digits.';
+                this.value = this.value.replace(/[^0-9]/g, '');
+            } else {
+                formError.textContent = '';
             }
         });
     </script>
