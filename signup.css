@@ -1,3 +1,5 @@
+@import "background.css";
+
 /* Root Variables */
 :root {
     --primary-blue: #3f36a3;
@@ -31,6 +33,8 @@ body {
 
 /* Left Side Styling */
 .left-panel {
+    position: relative;
+    overflow: hidden;
     flex: 1;
     background: linear-gradient(-45deg, #0E131F, #38405F, #59546C, #8B939C, #FF0035);
     background-size: 400% 400%;
@@ -42,6 +46,16 @@ body {
     justify-content: center;
     text-align: center;
     padding: 20px;
+}
+
+.left-panel .background-shapes {
+    position: absolute;
+    z-index: 0;
+}
+
+.left-panel > *:not(.background-shapes) {
+    position: relative;
+    z-index: 1;
 }
 
 .logo-circle {
@@ -160,10 +174,4 @@ h1 {
 
 .btn:hover {
     opacity: 0.9;
-}
-
-@keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
 }
